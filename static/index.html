@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OpenGradient Memory Assistant</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <div class="bg-grid" aria-hidden="true"></div>
+
+  <header class="header">
+    <div class="brand">
+      <span class="logo">OG</span>
+      <div>
+        <h1>Memory Assistant</h1>
+        <p class="tagline">TEE LLM + MemSync · <a href="https://docs.opengradient.ai/" target="_blank" rel="noopener">docs.opengradient.ai</a></p>
+      </div>
+    </div>
+    <div class="status-pills" id="statusPills"></div>
+  </header>
+
+  <main class="layout">
+    <aside class="sidebar">
+      <section class="panel">
+        <h2>Model TEE</h2>
+        <select id="modelSelect" aria-label="Pilih model"></select>
+      </section>
+
+      <section class="panel">
+        <h2>Settlement x402</h2>
+        <select id="settlementSelect" aria-label="Mode settlement">
+          <option value="BATCH_HASHED">BATCH_HASHED (default)</option>
+          <option value="PRIVATE">PRIVATE</option>
+          <option value="INDIVIDUAL_FULL">INDIVIDUAL_FULL</option>
+        </select>
+        <p class="hint">Mode on-chain untuk audit &amp; privasi.</p>
+      </section>
+
+      <section class="panel">
+        <label class="checkbox-row">
+          <input type="checkbox" id="useMemory" checked />
+          <span>Gunakan MemSync</span>
+        </label>
+      </section>
+
+      <section class="panel profile-panel">
+        <h2>Profil MemSync</h2>
+        <div id="profileBox" class="profile-box">Memuat…</div>
+        <button type="button" class="btn secondary" id="refreshProfile">Muat ulang profil</button>
+      </section>
+    </aside>
+
+    <section class="chat-area">
+      <div class="messages" id="messages" role="log" aria-live="polite"></div>
+
+      <form class="composer" id="chatForm">
+        <textarea
+          id="messageInput"
+          rows="2"
+          placeholder="Tulis pesan… (contoh: Saya software engineer yang suka hiking)"
+          required
+        ></textarea>
+        <button type="submit" class="btn primary" id="sendBtn">Kirim</button>
+      </form>
+    </section>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
